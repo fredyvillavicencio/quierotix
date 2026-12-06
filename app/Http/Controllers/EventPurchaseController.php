@@ -31,6 +31,8 @@ class EventPurchaseController extends Controller
      */
     public function create(Event $event): View
     {
+        abort_unless($event->isActivo(), 404);
+
         $locations = $this->seatAssignmentService->getLocationOptions($event);
         $availableSeats = array_sum(array_column($locations, 'disponibles'));
         $largestLocationAvailability = $locations === []
@@ -60,6 +62,8 @@ class EventPurchaseController extends Controller
      */
     public function store(Request $request, Event $event): RedirectResponse
     {
+        abort_unless($event->isActivo(), 404);
+
         $validated = $request->validate([
             'nombre' => ['required', 'string', 'max:255'],
             'apellido' => ['required', 'string', 'max:255'],

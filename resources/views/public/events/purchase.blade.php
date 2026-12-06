@@ -25,6 +25,8 @@
                      alt="Portada del evento {{ $event->nombre }}"
                      class="detail-hero-img">
             @endif
+
+            <!--
             <div class="detail-hero-overlay p-4 p-md-5">
                 <span class="badge rounded-pill hero-badge mb-3">
                     <i class="bi bi-calendar2-week me-1"></i>
@@ -37,6 +39,8 @@
                     <i class="bi bi-geo-alt me-1"></i>{{ $event->lugar ?: 'Lugar por confirmar' }}
                 </p>
             </div>
+            -->
+
         </section>
 
         <div class="row g-4">

@@ -2,12 +2,19 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
+    public const ESTADO_ACTIVO = 'activo';
+
+    public const ESTADO_INACTIVO = 'inactivo';
+
+    public const ESTADOS = [self::ESTADO_ACTIVO, self::ESTADO_INACTIVO];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -22,10 +29,20 @@ class Event extends Model
         'hora',
         'lugar',
         'direccion',
+        'estado',
         'precio',
         'imagen',
         'imagen_ticket',
         'imagen_cover',
+    ];
+
+    /**
+     * The model's default values.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'estado' => self::ESTADO_ACTIVO,
     ];
 
     /**
@@ -65,6 +82,35 @@ class Event extends Model
         return Attribute::get(
             fn (): ?string => $this->imagen_cover ? url('public/'.$this->imagen_cover) : null
         );
+    }
+
+    /**
+     * Get the available status options.
+     *
+     * @return array<string, string>
+     */
+    public static function estadoOptions(): array
+    {
+        return [
+            self::ESTADO_ACTIVO => 'Activo',
+            self::ESTADO_INACTIVO => 'Inactivo',
+        ];
+    }
+
+    /**
+     * Determine whether the event is active.
+     */
+    public function isActivo(): bool
+    {
+        return $this->estado === self::ESTADO_ACTIVO;
+    }
+
+    /**
+     * Scope a query to only include active events.
+     */
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('estado', self::ESTADO_ACTIVO);
     }
 
     /**

@@ -191,12 +191,8 @@
                     <div class="detail-item">
                         <span class="detail-label">Estado</span>
                         <span class="detail-value">
-                            @php
-                                $eventDate = \Carbon\Carbon::parse($event->fecha . ' ' . $event->hora);
-                                $isPast = $eventDate->isPast();
-                            @endphp
-                            <span class="small badge-status {{ $isPast ? 'bg-secondary' : 'bg-success' }} text-white">
-                                {{ $isPast ? 'Finalizado' : 'Activo' }}
+                            <span class="small badge-status {{ $event->isActivo() ? 'bg-success' : 'bg-secondary' }} text-white">
+                                {{ $event->isActivo() ? 'Activo' : 'Inactivo' }}
                             </span>
                         </span>
                     </div>

@@ -23,7 +23,7 @@ class DashboardController extends Controller
     {
         // Obtener estadísticas generales
         $stats = [
-            'events_count' => Event::count(),
+            'events_count' => Event::where('estado', Event::ESTADO_ACTIVO)->count(),
             'participants_count' => Participant::count(),
             'tickets_count' => Ticket::count(),
             'active_users' => User::where('is_admin', false)->count(),

@@ -142,6 +142,25 @@
                             @enderror
                         </div>
 
+                        <!-- Estado -->
+                        <div class="mb-4">
+                            <label for="estado" class="form-label required">Estado</label>
+                            <select class="form-select @error('estado') is-invalid @enderror"
+                                    id="estado"
+                                    name="estado"
+                                    required>
+                                @foreach (\App\Models\Event::estadoOptions() as $value => $label)
+                                    <option value="{{ $value }}" @selected(old('estado', \App\Models\Event::ESTADO_ACTIVO) === $value)>
+                                        {{ $label }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('estado')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <div class="help-text">Los eventos inactivos no se muestran en el home.</div>
+                        </div>
+
                         <!-- Date and Time -->
                         <div class="row mb-4">
                             <div class="col-md-6">

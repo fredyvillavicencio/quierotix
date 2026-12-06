@@ -13,7 +13,8 @@ class HomeController extends Controller
      */
     public function index(): View
     {
-        $events = Event::withCount(['participants', 'tickets'])
+        $events = Event::active()
+            ->withCount(['participants', 'tickets'])
             ->orderBy('fecha')
             ->orderBy('hora')
             ->get();
@@ -26,6 +27,8 @@ class HomeController extends Controller
      */
     public function show(Event $event, SeatAssignmentService $seatAssignmentService): View
     {
+        abort_unless($event->isActivo(), 404);
+
         $event->loadCount(['participants', 'tickets']);
 
         $availableSeats = $seatAssignmentService->getAvailableSeatCount($event);

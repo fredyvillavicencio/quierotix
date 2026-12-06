@@ -83,12 +83,8 @@
                                     </span>
                                 </td>
                                 <td>
-                                    @php
-                                        $eventDate = \Carbon\Carbon::parse($event->fecha . ' ' . $event->hora);
-                                        $isPast = $eventDate->isPast();
-                                    @endphp
-                                    <span class="badge {{ $isPast ? 'bg-secondary' : 'bg-success' }}">
-                                        {{ $isPast ? 'Finalizado' : 'Activo' }}
+                                    <span class="badge {{ $event->isActivo() ? 'badge-active' : 'badge-inactive' }}">
+                                        {{ $event->isActivo() ? 'Activo' : 'Inactivo' }}
                                     </span>
                                 </td>
                                 <td class="text-center action-buttons">

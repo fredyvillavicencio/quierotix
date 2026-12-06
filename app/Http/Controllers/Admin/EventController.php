@@ -65,7 +65,7 @@ class EventController extends Controller
 
         // Statistics
         $totalEvents = Event::count();
-        $activeEvents = Event::where('fecha', '>=', now()->format('Y-m-d'))->count();
+        $activeEvents = Event::where('estado', Event::ESTADO_ACTIVO)->count();
         $totalParticipants = Participant::count();
         $totalTickets = Ticket::count();
 
@@ -105,11 +105,14 @@ class EventController extends Controller
             'hora' => 'required|date_format:H:i',
             'lugar' => 'required|string|max:255',
             'direccion' => 'nullable|string|max:500',
+            'estado' => ['sometimes', Rule::in(Event::ESTADOS)],
             'precio' => 'required|numeric|min:0|max:99999999.99',
             'imagen' => 'nullable|image',
             'imagen_ticket' => 'nullable|image',
             'imagen_cover' => 'nullable|image',
         ]);
+
+        $validated['estado'] = $validated['estado'] ?? Event::ESTADO_ACTIVO;
 
         $locations = $this->extractLocations($request);
         $eventData = Arr::except($validated, ['imagen', 'imagen_ticket', 'imagen_cover']);
@@ -201,6 +204,7 @@ class EventController extends Controller
             'hora' => 'required',
             'lugar' => 'required|string|max:255',
             'direccion' => 'nullable|string|max:500',
+            'estado' => ['sometimes', Rule::in(Event::ESTADOS)],
             'precio' => 'required|numeric|min:0|max:99999999.99',
             'imagen' => 'nullable|image',
             'imagen_ticket' => 'nullable|image',
